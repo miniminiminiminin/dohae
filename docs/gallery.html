@@ -1,0 +1,500 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>dohae 형태 견본</title>
+<style>body{margin:0 auto;max-width:760px;padding:40px 24px;font-family:'Pretendard','Apple SD Gothic Neo','Malgun Gothic',sans-serif;color:#1d1d1f;background:#fff}
+h1{font-size:28px;margin:0 0 8px}h2{font-size:18px;margin:48px 0 4px}h2 small{color:#8a8a8e;font-weight:400;font-size:13px}p{color:#555;margin:0 0 12px}
+.fig{border:1px solid #e6e6e8;border-radius:8px;padding:20px;text-align:center}.fig img{max-width:100%}pre{background:#f6f6f7;padding:12px;border-radius:6px;font-size:12px;overflow:auto}</style></head>
+<body><h1>dohae 형태 견본</h1><p>50장 · 판면 폭 506px · 엔진 예시 원문 그대로</p><section><h2>막대그래프 <small>bar</small></h2><p>범주별 수치 비교</p>
+<div class="fig"><img src="images/forms/bar.svg" alt="막대그래프"></div>
+<details><summary>원문</summary><pre>도해 막대
+세로 건수 | 건
+자료
+범주,접수
+가,10
+나,20</pre></details></section>
+<section><h2>꺾은선그래프 <small>line</small></h2><p>수치 변화와 결측 구간</p>
+<div class="fig"><img src="images/forms/line.svg" alt="꺾은선그래프"></div>
+<details><summary>원문</summary><pre>도해 꺾은선
+세로 건수 | 건
+자료
+연도,접수
+2024,10
+2025,20</pre></details></section>
+<section><h2>산점도 <small>scatter</small></h2><p>두 수치 변수의 관계</p>
+<div class="fig"><img src="images/forms/scatter.svg" alt="산점도"></div>
+<details><summary>원문</summary><pre>도해 산점도
+가로 시간 | 시
+세로 거리 | km
+자료
+이름,x,y
+가,1,2
+나,2,4</pre></details></section>
+<section><h2>지도 <small>map</small></h2><p>GeoJSON 경계와 위치</p>
+<div class="fig"><img src="images/forms/map.svg" alt="지도"></div>
+<details><summary>원문</summary><pre>도해 지도
+투영 mercator
+자료
+{"type":"FeatureCollection","features":[{"type":"Feature","properties":{"name":"영역"},"geometry":{"type":"Polygon","coordinates":[[[126,36],[128,36],[128,38],[126,38],[126,36]]]}}]}</pre></details></section>
+<section><h2>클래스도 <small>class</small></h2><p>클래스와 속성·관계</p>
+<div class="fig"><img src="images/forms/class.svg" alt="클래스도"></div>
+<details><summary>원문</summary><pre>classDiagram
+class Book {
++String title
+}
+class Author
+Author --&gt; Book : writes</pre></details></section>
+<section><h2>시퀀스도 <small>sequence</small></h2><p>참여자 간 메시지 순서</p>
+<div class="fig"><img src="images/forms/sequence.svg" alt="시퀀스도"></div>
+<details><summary>원문</summary><pre>sequenceDiagram
+participant A as 요청자
+participant B as 담당자
+A-&gt;&gt;B: 요청
+B--&gt;&gt;A: 응답</pre></details></section>
+<section><h2>흐름 <small>flow</small></h2><p>단계와 분기</p>
+<div class="fig"><img src="images/forms/flow.svg" alt="흐름"></div>
+<details><summary>원문</summary><pre>도해 아래
+A[시작] --&gt; B[마침]</pre></details></section>
+<section><h2>조직도 <small>org</small></h2><p>조직의 지휘 구조</p>
+<div class="fig"><img src="images/forms/org.svg" alt="조직도"></div>
+<details><summary>원문</summary><pre>도해 조직도
+A[[본부]] --- B[팀]
+A --- C[지원]
+B -.-&gt; C : 협조</pre></details></section>
+<section><h2>관계도 <small>relation</small></h2><p>주체 사이의 관계</p>
+<div class="fig"><img src="images/forms/relation.svg" alt="관계도"></div>
+<details><summary>원문</summary><pre>도해 관계도
+A[사람] --- B[기관]
+B --- C[자료]
+C --- A</pre></details></section>
+<section><h2>행렬 <small>matrix</small></h2><p>열과 단의 교차 비교</p>
+<div class="fig"><img src="images/forms/matrix.svg" alt="행렬"></div>
+<details><summary>원문</summary><pre>도해 행렬
+열 A 조건
+단 B 대상
+C[설명] @A ^B</pre></details></section>
+<section><h2>층위 <small>hierarchy</small></h2><p>상위에서 하위로 층위 구분</p>
+<div class="fig"><img src="images/forms/hierarchy.svg" alt="층위"></div>
+<details><summary>원문</summary><pre>도해 층위
+단 A 상위
+단 B 하위
+X[원칙] ^A
+Y[적용] ^B</pre></details></section>
+<section><h2>시간선 <small>timeline</small></h2><p>사건 순서와 기간 · 「축척 비례」면 날짜·기한 간격</p>
+<div class="fig"><img src="images/forms/timeline.svg" alt="시간선"></div>
+<details><summary>원문</summary><pre>도해 시간선
+점 A 접수
+점 B 완료
+기간 A B 검토</pre></details></section>
+<section><h2>순환도 <small>cycle</small></h2><p>다시 처음으로 이어지는 단계</p>
+<div class="fig"><img src="images/forms/cycle.svg" alt="순환도"></div>
+<details><summary>원문</summary><pre>도해 순환도
+A[관측] --&gt; B[해석] --&gt; C[수정] --&gt; A</pre></details></section>
+<section><h2>피라미드 <small>pyramid</small></h2><p>위에서 아래로 넓어지는 개념 층위</p>
+<div class="fig"><img src="images/forms/pyramid.svg" alt="피라미드"></div>
+<details><summary>원문</summary><pre>도해 피라미드
+단계 A 원칙
+단계 B 운영
+단계 C 실천</pre></details></section>
+<section><h2>깔때기 <small>funnel</small></h2><p>범위가 좁아지는 선별 단계</p>
+<div class="fig"><img src="images/forms/funnel.svg" alt="깔때기"></div>
+<details><summary>원문</summary><pre>도해 깔때기
+단계 A 후보
+단계 B 검토
+단계 C 선택</pre></details></section>
+<section><h2>벤다이어그램 <small>venn</small></h2><p>2~3개 집합의 공통·배타 영역</p>
+<div class="fig"><img src="images/forms/venn.svg" alt="벤다이어그램"></div>
+<details><summary>원문</summary><pre>도해 벤다이어그램
+집합 A 경험
+집합 B 자료
+영역 A 경험만
+영역 B 자료만
+영역 A&amp;B 함께 확인</pre></details></section>
+<section><h2>사분면 <small>quadrant</small></h2><p>두 범주 축의 네 조합</p>
+<div class="fig"><img src="images/forms/quadrant.svg" alt="사분면"></div>
+<details><summary>원문</summary><pre>도해 사분면
+가로축 낮음 | 높음
+세로축 적음 | 많음
+칸 좌상 탐색
+칸 우상 실행
+칸 좌하 대기
+칸 우하 점검</pre></details></section>
+<section><h2>마인드맵 <small>mindmap</small></h2><p>한 중심에서 뻗어 나가는 생각</p>
+<div class="fig"><img src="images/forms/mindmap.svg" alt="마인드맵"></div>
+<details><summary>원문</summary><pre>도해 마인드맵
+중심 A
+A[주제] --- B[자료]
+A --- C[질문]
+A --- D[사례]
+A --- E[실천]
+C --- F[조건]
+C --- G[한계]</pre></details></section>
+<section><h2>요건-효과도 <small>requirement</small></h2><p>요건을 모두(또는 하나) 갖추면 생기는 효과와 요건이 빠졌을 때의 결과</p>
+<div class="fig"><img src="images/forms/requirement.svg" alt="요건-효과도"></div>
+<details><summary>원문</summary><pre>도해 요건
+효과 공격 허용 | 제57조
+요건 A 군사목표일 것 | 제52조 ②
+요건 B 예방조치를 다했을 것 | 제57조 ②
+요건 C 민간 피해가 과도하지 않을 것 | 제51조 ⑤
+결여 A 공격 금지
+결여 B 공격 금지
+결여 C 공격 중지·취소</pre></details></section>
+<section><h2>단계도 <small>steps</small></h2><p>번호 붙은 몇 단계와 단계마다 할 일(가로 2~5단, 넘으면 세로)</p>
+<div class="fig"><img src="images/forms/steps.svg" alt="단계도"></div>
+<details><summary>원문</summary><pre>도해 단계
+단계 진단 | 무엇이 반복되는지 적는다
+단계 위임 | 되풀이되는 일을 AI에게 넘긴다 !
+단계 검토 | 결과를 원문과 대조한다
+단계 정착 | 규칙으로 남긴다</pre></details></section>
+<section><h2>핵심 숫자 <small>stats</small></h2><p>본문이 기대는 숫자 1~6개를 크게</p>
+<div class="fig"><img src="images/forms/stats.svg" alt="핵심 숫자"></div>
+<details><summary>원문</summary><pre>도해 숫자
+숫자 48개국 | 조사한 나라
+숫자 4만 9,364명 | 설문에 답한 직장인
+숫자 38% | 매일 AI를 쓴다고 답한 비율
+출처 가상 자료</pre></details></section>
+<section><h2>구성비 막대 <small>share</small></h2><p>전체를 이루는 비율(원그래프 대신 한 줄 막대)</p>
+<div class="fig"><img src="images/forms/share.svg" alt="구성비 막대"></div>
+<details><summary>원문</summary><pre>도해 비율
+단위 %
+항목 매일 쓴다 38
+항목 가끔 쓴다 41
+항목 안 쓴다 21</pre></details></section>
+<section><h2>단위 도표 <small>units</small></h2><p>「열 명 중 셋」처럼 셀 수 있는 비율을 같은 크기의 단위로</p>
+<div class="fig"><img src="images/forms/units.svg" alt="단위 도표"></div>
+<details><summary>원문</summary><pre>도해 단위
+문장 열 명 중 세 명이 매일 쓴다
+전체 10
+단위 명
+칸 매일 3
+칸 가끔 4</pre></details></section>
+<section><h2>척도 <small>scale</small></h2><p>한 축 위에서 대상이 어디쯤인지(정도·강도·자율성)</p>
+<div class="fig"><img src="images/forms/scale.svg" alt="척도"></div>
+<details><summary>원문</summary><pre>도해 척도
+축 사람이 다 한다 | AI가 다 한다
+점 자동완성 @12
+점 대화형 도우미 @38
+점 일을 맡기는 에이전트 @72 !
+점 무인 자동화 @94
+구간 50 85 사람이 승인하는 자리</pre></details></section>
+<section><h2>대조표 <small>compare</small></h2><p>개정 전후·제도 둘셋을 같은 기준으로 대조하고 바뀐 곳을 표시</p>
+<div class="fig"><img src="images/forms/compare.svg" alt="대조표"></div>
+<details><summary>원문</summary><pre>도해 대조
+열 개정 전 | 개정 후
+줄 수사 개시 | 검사·사법경찰관 | 사법경찰관 ~
+줄 보완수사 | 검사가 직접 | 요구만 할 수 있다 ~
+줄 이의신청 기한 | 없음 | 통지받은 날부터 3개월 +
+줄 공소 제기 | 검사 | 검사</pre></details></section>
+<section><h2>전후 비교 <small>dumbbell</small></h2><p>범주마다 두 시점(전·후)의 값과 그 차이</p>
+<div class="fig"><img src="images/forms/dumbbell.svg" alt="전후 비교"></div>
+<details><summary>원문</summary><pre>도해 전후
+열 2024 | 2025
+단위 건
+줄 서울 | 120 | 182
+줄 부산 | 64 | 71
+줄 대구 | 58 | 40
+출처 가상 자료</pre></details></section>
+<section><h2>폭포 차트 <small>waterfall</small></h2><p>시작 값이 어떤 증감을 거쳐 끝 값이 되는지(증감 요인 분해)</p>
+<div class="fig"><img src="images/forms/waterfall.svg" alt="폭포 차트"></div>
+<details><summary>원문</summary><pre>도해 폭포
+단위 만원
+시작 9월 3200
+증감 신규 +1100
+증감 재구매 +450
+증감 할인 -380
+증감 환불 -270
+끝 10월 4100</pre></details></section>
+<section><h2>전환 깔때기 <small>conversion</small></h2><p>단계마다 남는 수와 전 단계 대비 비율(어디서 가장 많이 빠지나)</p>
+<div class="fig"><img src="images/forms/conversion.svg" alt="전환 깔때기"></div>
+<details><summary>원문</summary><pre>도해 전환
+단위 명
+단계 방문 10000
+단계 상품 조회 6200
+단계 장바구니 1900
+단계 구매 760</pre></details></section>
+<section><h2>트리맵 <small>treemap</small></h2><p>묶음과 그 안의 항목이 전체에서 차지하는 비중(계층의 비율)</p>
+<div class="fig"><img src="images/forms/treemap.svg" alt="트리맵"></div>
+<details><summary>원문</summary><pre>도해 트리맵
+묶음 러닝화
+칸 쿠셔닝 런 22 !
+칸 레이스 14
+칸 데일리 런 10
+묶음 아웃도어
+칸 트레일 14
+칸 등산화 10
+묶음 의류
+칸 재킷 11
+칸 티셔츠 7
+칸 양말 7
+칸 깔창 5</pre></details></section>
+<section><h2>파레토 차트 <small>pareto</small></h2><p>소수 항목이 전체의 대부분을 차지하는지(상위 몇 개가 몇 %)</p>
+<div class="fig"><img src="images/forms/pareto.svg" alt="파레토 차트"></div>
+<details><summary>원문</summary><pre>도해 파레토
+항목 키워드 가 46
+항목 키워드 나 21
+항목 키워드 다 6
+항목 키워드 라 5
+항목 키워드 마 4
+항목 키워드 바 3</pre></details></section>
+<section><h2>순위 변화 <small>bump</small></h2><p>여러 시점에서 순위가 어떻게 바뀌었나(범프 차트)</p>
+<div class="fig"><img src="images/forms/bump.svg" alt="순위 변화"></div>
+<details><summary>원문</summary><pre>도해 순위
+열 2023 | 2024 | 2025
+줄 검색 | 1 | 1 | 2
+줄 영상 | 3 | 2 | 1 !
+줄 커뮤니티 | 2 | 3 | 3
+줄 메일 | 4 | 4 | 4</pre></details></section>
+<section><h2>추세표 <small>sparkline</small></h2><p>여러 대상의 추이 모양과 최근 값을 표 한 장에(스파크라인)</p>
+<div class="fig"><img src="images/forms/sparkline.svg" alt="추세표"></div>
+<details><summary>원문</summary><pre>도해 추세표
+단위 건
+열 최근 7주
+줄 브랜드 | 120 126 131 135 140 143 147
+줄 일반 | 210 208 214 211 215 216 217
+줄 쇼핑 | 82 88 96 105 116 128 137 !
+줄 PMax | 140 136 131 129 125 121 118</pre></details></section>
+<section><h2>레이더 <small>radar</small></h2><p>대상 한두 개의 여러 기준 점수 윤곽(강점과 약점의 모양)</p>
+<div class="fig"><img src="images/forms/radar.svg" alt="레이더"></div>
+<details><summary>원문</summary><pre>도해 레이더
+축 속도 | 비용 | 정확도 | 보안 | 학습 부담
+최대 10
+대상 A안 | 8 5 7 9 4 !
+대상 B안 | 6 8 6 5 8</pre></details></section>
+<section><h2>불릿 차트 <small>bullet</small></h2><p>지표마다 실적이 목표와 질적 구간(미흡·보통·양호)의 어디쯤인지</p>
+<div class="fig"><img src="images/forms/bullet.svg" alt="불릿 차트"></div>
+<details><summary>원문</summary><pre>도해 불릿
+단위 %
+줄 처리율 | 82 | 90 | 60 80
+줄 재방문율 | 64 | 70 | 50 65
+줄 만족도 | 91 | 85 | 70 85 !</pre></details></section>
+<section><h2>히트맵 <small>heatmap</small></h2><p>두 범주(요일×시간, 항목×집단)가 만나는 자리의 크기 패턴</p>
+<div class="fig"><img src="images/forms/heatmap.svg" alt="히트맵"></div>
+<details><summary>원문</summary><pre>도해 히트맵
+단위 건
+열 월 | 화 | 수 | 목 | 금
+줄 오전 | 12 18 15 22 30
+줄 오후 | 25 28 31 27 41
+줄 저녁 | 8 9 - 11 19
+값 표시</pre></details></section>
+<section><h2>양방향 막대 <small>diverging</small></h2><p>두 집단의 분포를 가운데 축 기준으로 마주 대어 비교(성별·연령대·찬반)</p>
+<div class="fig"><img src="images/forms/diverging.svg" alt="양방향 막대"></div>
+<details><summary>원문</summary><pre>도해 양방향
+단위 %
+열 남 | 여
+줄 20대 | 41 | 38
+줄 30대 | 36 | 33
+줄 40대 | 28 | 31
+줄 50대 | 19 | 24</pre></details></section>
+<section><h2>상자 그림 <small>box</small></h2><p>집단마다 값의 퍼짐(중앙값·가운데 절반·벗어난 값) — 평균 하나로는 안 보이는 것</p>
+<div class="fig"><img src="images/forms/box.svg" alt="상자 그림"></div>
+<details><summary>원문</summary><pre>도해 상자
+단위 일
+줄 서울 | 3 4 4 5 5 6 6 7 8 15
+줄 부산 | 4 5 6 6 7 7 8 9 10 11
+줄 대구 | 2 3 3 4 4 4 5 5 6 7</pre></details></section>
+<section><h2>생키 다이어그램 <small>sankey</small></h2><p>양이 어디서 와서 어디로 나뉘는지(예산 배분·이동 경로) — 띠 굵기가 양</p>
+<div class="fig"><img src="images/forms/sankey.svg" alt="생키 다이어그램"></div>
+<details><summary>원문</summary><pre>도해 생키
+단위 억원
+흐름 예산 &gt; 인건비 420
+흐름 예산 &gt; 운영비 260
+흐름 예산 &gt; 사업비 320
+흐름 사업비 &gt; 연구 190
+흐름 사업비 &gt; 홍보 130</pre></details></section>
+<section><h2>일정표 <small>gantt</small></h2><p>여러 일의 시작·끝과 겹침, 기준일(표지)</p>
+<div class="fig"><img src="images/forms/gantt.svg" alt="일정표"></div>
+<details><summary>원문</summary><pre>도해 일정
+일정 요구 정리 | 2026. 1. 5. | 2026. 1. 30.
+일정 설계 | 2026. 1. 26. | 2026. 3. 6.
+일정 개발 | 2026. 2. 23. | 2026. 5. 15. !
+일정 시험 | 2026. 5. 4. | 2026. 6. 12.
+표지 2026. 6. 15. | 출시</pre></details></section>
+<section><h2>타일 지도 <small>tilemap</small></h2><p>17개 시도의 값을 같은 크기 타일에(면적 왜곡 없이)</p>
+<div class="fig"><img src="images/forms/tilemap.svg" alt="타일 지도"></div>
+<details><summary>원문</summary><pre>도해 타일지도
+단위 건
+지역 서울 412
+지역 경기 388
+지역 인천 121
+지역 부산 164
+지역 대구 98
+지역 광주 61
+지역 대전 72
+지역 울산 40
+지역 세종 18
+지역 강원 37
+지역 충북 45
+지역 충남 66
+지역 전북 52
+지역 전남 49
+지역 경북 70
+지역 경남 101
+지역 제주 22</pre></details></section>
+<section><h2>격자 그림 <small>grid</small></h2><p>선 열 개를 한 그림에 겹치는 대신 대상마다 작은 그림을 같은 척도로 늘어놓음(스몰 멀티플)</p>
+<div class="fig"><img src="images/forms/grid.svg" alt="격자 그림"></div>
+<details><summary>원문</summary><pre>도해 격자
+단위 만 명
+열 2021 | 2025
+칸 서울 | 12 15 19 24 41 !
+칸 부산 | 6 7 9 10 12
+칸 대구 | 5 6 6 8 9
+칸 인천 | 7 8 11 13 16
+칸 광주 | 3 4 4 5 6
+칸 대전 | 4 4 5 7 8</pre></details></section>
+<section><h2>인포그래픽 판 <small>info</small></h2><p>한 주제의 핵심 숫자·구성·단계를 한 판에(제목·부품·출처)</p>
+<div class="fig"><img src="images/forms/info.svg" alt="인포그래픽 판"></div>
+<details><summary>원문</summary><pre>도해 인포
+제목 직장인의 AI 사용
+부제 가상 설문 · 응답자 1,000명
+--- 숫자
+숫자 1,000명 | 응답자
+숫자 38% | 매일 쓴다
+--- 비율 | 얼마나 자주 쓰나
+단위 %
+항목 매일 38
+항목 가끔 41
+항목 안 쓴다 21
+--- 단계 | 처음 맡길 때
+단계 고른다 | 되풀이되는 일
+단계 맡긴다 | 규칙과 함께
+단계 대조한다 | 원문과
+출처 가상 자료</pre></details></section>
+<section><h2>포함 구조도 <small>nest</small></h2><p>무엇이 무엇 안에 드는지(구성·소속·포섭)</p>
+<div class="fig"><img src="images/forms/nest.svg" alt="포함 구조도"></div>
+<details><summary>원문</summary><pre>도해 포함
+집합건물 등기기록
+  1동 건물 표제부 | 대지권의 목적인 토지
+  전유부분
+    표제부 | 대지권의 종류·비율
+    갑구 | 소유권
+    을구 | 소유권 외의 권리
+토지 등기기록
+  대지권이라는 뜻</pre></details></section>
+<section><h2>예제 <small>examples/01-flow-lanes.dohae</small></h2><p>01-flow-lanes.dohae</p>
+<div class="fig"><img src="images/showcase/01-flow-lanes.svg" alt="예제"></div>
+<details><summary>원문</summary><pre>도해 아래
+열 경찰 사법경찰관
+열 검사 검사
+열 고소 고소인등
+A[수사 종결] @경찰
+B{혐의 인정?} @경찰
+C[송치] @경찰
+D[불송치] @경찰
+R[송치 사건 수리] @검사
+E([공소제기 여부 결정]) @검사
+G[기록 검토] @검사
+F[통지 수령] @고소
+H[이의신청] @고소 !
+A --&gt; B
+B --&gt; C : 인정
+B --&gt; D : 불인정
+C ==&gt; R : 송치
+R ==&gt; E
+D --&gt; G : 90일 이내 반환
+D --&gt; F : 7일 이내
+F --&gt; H
+H --&gt; C : 지체 없이 송치
+</pre></details></section>
+<section><h2>예제 <small>examples/02-timeline-scaled.dohae</small></h2><p>02-timeline-scaled.dohae</p>
+<div class="fig"><img src="images/showcase/02-timeline-scaled.svg" alt="예제"></div>
+<details><summary>원문</summary><pre>도해 시간선
+축척 비례
+점 A 불송치 결정
+점 B +7일 고소인 통지
+점 C +90일 기록 반환 기한
+점 D +3개월 이의신청 기한 | 통지받은 날부터
+구간 A B 7일 이내
+구간 A C 90일 이내
+</pre></details></section>
+<section><h2>예제 <small>examples/03-ai-request.dohae</small></h2><p>03-ai-request.dohae</p>
+<div class="fig"><img src="images/showcase/03-ai-request.svg" alt="예제"></div>
+<details><summary>원문</summary><pre>도해 아래
+열 나 사용자
+열 AI 에이전트
+A[요청을 적는다] @나
+B{파일이 필요한가} @AI
+C[파일을 읽는다 | Read] @AI
+D([답한다]) @AI
+A --&gt; B
+B --&gt; C : 필요
+B ==&gt; D : 아님
+C --&gt; D
+</pre></details></section>
+<section><h2>판서 <small>pan/01-dongsi-ihaeng.pan</small></h2><p>관계도 매매의 동시이행</p>
+<div class="fig"><img src="images/pan/01-dongsi-ihaeng.svg" alt="판서"></div>
+<details><summary>원문</summary><pre>관계도 매매의 동시이행
+배치
+  甲 . 乙
+  .  X  .
+토지 X 甲 소유
+甲 매도인
+乙 매수인
+甲 &lt;-&gt; 乙 : ① 매매 3억
+甲 ..&gt; X : ② 이전등기 의무
+乙 -&gt; 甲 : ③ 등기 청구 !
+경과
+  ① 매매계약
+  ② 甲은 등기를, 乙은 대금을
+  ③ 乙이 대금 없이 등기 청구
+결론 ★ 甲은 동시이행항변으로 맞선다
+</pre></details></section>
+<section><h2>판서 <small>pan/02-daewi.pan</small></h2><p>관계도 채권자대위</p>
+<div class="fig"><img src="images/pan/02-daewi.svg" alt="판서"></div>
+<details><summary>원문</summary><pre>관계도 채권자대위
+배치
+  甲  .  乙  .  丙
+甲 채권자
+乙 채무자 !무자력
+丙 제3채무자
+甲 -&gt; 乙 : ① 피보전채권
+乙 -&gt; 丙 : ② 피대위채권
+甲 =&gt; 乙 =&gt; 丙 휨- : ③ 대위 행사 !
+경과
+  ① 甲의 대여금채권
+  ② 乙의 매매대금채권
+  ③ 甲이 乙의 권리를 대신 행사
+결론 ★ 통지 뒤 乙은 그 권리를 처분하지 못한다
+</pre></details></section>
+<section><h2>판서 <small>pan/03-ijung-maemae.pan</small></h2><p>관계도 부동산 이중매매</p>
+<div class="fig"><img src="images/pan/03-ijung-maemae.svg" alt="판서"></div>
+<details><summary>원문</summary><pre>관계도 부동산 이중매매
+배치
+  乙  .  甲  .  丙
+  .   .  X   .  .
+토지 X
+甲 매도인
+乙 제1매수인
+丙 {적극가담} 제2매수인
+甲 -- 乙 : ① 매매
+甲 -- 丙 : ② 이중매매
+甲 ..&gt; X : ③ 丙 명의 등기
+乙 =&gt; 丙 휨- : ④ 대위 말소청구 !
+등기부 X : 甲 소유 / 丙 무효
+경과
+  ① 甲·乙 매매, 중도금 수령
+  ② 丙이 배임행위에 적극 가담
+  ③ 丙 명의 이전등기
+  ④ 乙이 甲을 대위해 말소청구
+결론 ★ 반사회적 이중매매로 무효
+</pre></details></section>
+<section><h2>판서 <small>pan/04-gongdong-jeongbeom.pan</small></h2><p>관계도 공범의 종속</p>
+<div class="fig"><img src="images/pan/04-gongdong-jeongbeom.svg" alt="판서"></div>
+<details><summary>원문</summary><pre>관계도 공범의 종속
+배치
+  丁  .  甲  .  丙
+  .   .  乙  .  .
+  .   .  V   .  .
+甲 {고의} 공동정범
+乙 공동정범
+丙 교사범
+丁 방조범
+V 피해자
+영역 공동정범 : 甲 乙
+甲 == 乙 : ① 공모·기능적 행위지배
+丙 -|&gt; 甲 : ② 교사
+丁 -|&gt; 甲 : ③ 방조
+乙 ~&gt; V : ④ 실행 !
+경과
+  ① 甲·乙 공모
+  ② 丙이 범행 결의를 일으킴
+  ③ 丁이 도구 제공
+  ④ 乙이 실행
+결론 ★ 교사·방조는 정범의 실행에 종속한다(제한종속)
+</pre></details></section></body></html>

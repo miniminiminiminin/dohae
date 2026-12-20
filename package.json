@@ -1,0 +1,18 @@
+{
+  "name": "dohae",
+  "version": "0.1.0",
+  "description": "글로 적은 도해를 책 판면에 맞춘 SVG로 그리고 결함을 검사하는 한국어 도해 엔진",
+  "type": "module",
+  "bin": { "dohae": "bin/dohae.mjs" },
+  "scripts": {
+    "samples": "node scripts/samples.mjs",
+    "test": "node scripts/samples.mjs --check"
+  },
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "d3-geo": "^3.1.1"
+  },
+  "optionalDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}
