@@ -5,10 +5,9 @@
 ## 먼저 형태를 고른다
 
 ```bash
-node bin/dohae.mjs suggest 글.md          # 글 문단에서 도해 후보(겉 신호)
-node bin/dohae.mjs types                  # 실제 지원 형태·용도
-node bin/dohae.mjs types --json           # 형태·한계·문법 예시를 JSON으로
-npm run samples                           # 지원하는 모든 형태의 견본 → docs/images/forms, docs/gallery.html
+dohae suggest 글.md          # 글 문단에서 도해 후보(겉 신호)
+dohae types                  # 실제 지원 형태·용도
+dohae types --json           # 형태·한계·문법 예시를 JSON으로
 ```
 
 형태 정본은 `src/dohae.mjs`의 `FORM_INFO`다. CLI와 견본이 이 정본의 예시를 그대로 읽는다. 각 형태의 label·aliases·family·purpose·limitations·example을 제공한다.
@@ -142,11 +141,11 @@ A.오른쪽 --> B.위  선이 A 의 오른쪽 변으로 나가 B 의 위 변으�
 
 ### 형태 선택
 
-기본 `도해 아래`·`도해 오른쪽`은 흐름도다. 다른 형태는 머리줄에서 명시한다. 지원하지 않는 이름은 오류로 거절하며 흐름도로 바꾸지 않는다. 지원하는 43형태가 SVG·Drawio·실제 좌표(`geometry`)·판면 검사(`check`)를 제공한다. 수동 끌기·고정 좌표·포트 편집은 흐름도에서 지원하며 다른 형태는 원문 편집과 내보내기를 사용한다. 형식별 제약은 `viz types`의 한계를 확인한다.
+기본 `도해 아래`·`도해 오른쪽`은 흐름도다. 다른 형태는 머리줄에서 명시한다. 지원하지 않는 이름은 오류로 거절하며 흐름도로 바꾸지 않는다. 지원하는 43형태가 SVG·Drawio·실제 좌표(`geometry`)·판면 검사(`check`)를 제공한다. 수동 끌기·고정 좌표·포트 편집은 흐름도에서 지원하며 다른 형태는 원문 편집과 내보내기를 사용한다. 형식별 제약은 `dohae types --json`의 한계를 확인한다.
 
 수치 비교는 `도해 막대`, 변화는 `도해 꺾은선`, 두 수치의 관계는 `도해 산점도`로 그린다. `자료` 다음에 CSV 머리와 값을 붙이며 `가로`, `세로`에 제목과 단위를 지정한다. 막대는 영 기준선을 포함하고 결측 구간은 선으로 잇지 않는다. 지도는 `도해 지도` 아래 `투영 mercator` 또는 `투영 equirectangular`, `자료` 다음 RFC7946 FeatureCollection GeoJSON을 붙인다. 원본의 좌표와 링은 바꾸지 않고 투영용 사본으로 그린다. 원격 지도 타일과 GIS 분석은 제공하지 않는다.
 
-`도해 클래스`·`classDiagram`, `도해 시퀀스`·`sequenceDiagram`은 UML의 지원 부분 문법을 읽는다. 클래스의 속성·연산과 관계, 선언한 참여자 사이 메시지를 표현하며 전체 UML 실행 의미를 검증하지 않는다. 실제 실행 가능한 예시는 `viz types`와 공통 견본에서 확인한다.
+`도해 클래스`·`classDiagram`, `도해 시퀀스`·`sequenceDiagram`은 UML의 지원 부분 문법을 읽는다. 클래스의 속성·연산과 관계, 선언한 참여자 사이 메시지를 표현하며 전체 UML 실행 의미를 검증하지 않는다. 실제 실행 가능한 예시는 `dohae types --json`와 공통 견본에서 확인한다.
 
 새 여섯 형태의 `.drawio`는 **SVG 한 장을 담은 mxGraphModel**이다. draw.io에서 전체 그림 크기·위치는 바꿀 수 있지만 막대·지도 경계·UML 요소를 개별 편집할 수 없다. 기하 JSON의 `drawioMode: svg-wrapper`에도 이를 표시한다. 원문을 고쳐 다시 내보낸다. 기존 흐름·조직·관계 도형의 native 내보내기는 유지한다.
 
@@ -185,11 +184,8 @@ A.오른쪽 --> B.위  선이 A 의 오른쪽 변으로 나가 B 의 위 변으�
 
 - `dohae.mjs` — `parse` · `layout`/`fitLayout` · `renderSVG` · `toDrawio` · `check` · `geometry`. chart·map·uml 전용 모듈을 같은 API로 연결한다. 지도 투영은 d3-geo를 사용한다.
 - `editor.mjs` — esbuild로 동일 엔진과 의존성을 IIFE에 묶어 HTML에 넣는다. 파일 프로토콜·오프라인에서도 Node와 같은 파서·배치·검사를 실행하며 별도 CDN이 필요 없다. `자료 파일` 입력은 Node에서만 가능하므로 브라우저에서는 CSV·GeoJSON을 원문 안에 붙인다.
-- `editor.mjs <출력.html>` — 끌어 놓기 편집기(엔진을 그대로 심음). 상자 끌기 → `ID =행,열`, 선 두 번 누르기 → 나가는 변, Shift+두 번 → 들어가는 변.
-- `viz samples --forms`와 `viz gallery --forms`는 출력 폴더에 같은 편집기 파일도 생성한다. 흐름도만 끌기·포트 편집을 지원하고 다른 형태는 원문 편집과 내보내기를 사용한다.
-- `gallery.mjs <출력폴더> [원고폴더]` — 시안 대조표(견본·형식 재현·새 도표·원고 전부)와 .drawio 파일.
-- 실무서 PDF: `practice-manual-authoring` 의 `build-pdf.mjs` 가 원고의 ```dohae·```mermaid 를 이 엔진으로 굽는다.
-- 테스트: `npm test`
+- `dohae editor <출력.html>` — 끌어 놓기 편집기(엔진을 그대로 심음). 상자 끌기 → `ID =행,열`, 선 두 번 누르기 → 나가는 변, Shift+두 번 → 들어가는 변.
+- 테스트: 저장소에서 `npm test` (견본 50장 검사)
 
 ## 아직 안 된 것
 

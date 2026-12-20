@@ -1,12 +1,11 @@
 # 판서 — 필기식 그림 마크업
 
-강의 원고와 해설에 넣는 그림을 글로 적는 언어다. 민사·상사·형사·공법의 법률관계를 모두 담는다. 관계마다 어떤 기호를 쓰는지는 [판서 견본](PANSEO_CATALOG.md)을 따른다. 수업 판서처럼 당사자를 놓고, 선을 긋고, 번호를 매긴다. 글에 ```` ```pan ```` 울타리로 쓰면 SVG로 그린다. 같은 원고는 언제나 같은 그림이 된다.
+강의 원고와 해설에 넣는 그림을 글로 적는 언어다. 민사·상사·형사·공법의 법률관계를 모두 담는다. 관계마다 어떤 기호를 쓰는지는 [판서 견본](panseo-catalog.md)을 따른다. 수업 판서처럼 당사자를 놓고, 선을 긋고, 번호를 매긴다. 글에 ```` ```pan ```` 울타리로 쓰면 SVG로 그린다. 같은 원고는 언제나 같은 그림이 된다.
 
 ```
-node bin/dohae.mjs pan check 글.md                 # 글 속 ```pan 그림 전부 검사
-node bin/dohae.mjs pan render 그림.pan -o 그림.svg  # 책 지면 화풍(곧은 선)
-node bin/dohae.mjs pan render 그림.pan --board      # 칠판 판서 화풍(손글씨·떨리는 선)
-python -I -X utf8 pan/pan_batch.py gallery 글.md 판.html
+dohae pan check 글.md                 # 글 속 ```pan 그림 전부 검사
+dohae pan render 그림.pan -o 그림.svg  # 책 지면 화풍(곧은 선)
+dohae pan render 그림.pan --board      # 칠판 판서 화풍(손글씨·떨리는 선)
 ```
 
 캡션은 도해와 같다 — 울타리 앞이나 뒤 줄에 〔그림 N-M 제목〕.

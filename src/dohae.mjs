@@ -931,7 +931,7 @@ function layoutFlow(doc0, T, gapX0, gapY0) {
       }
     }
     // 격자는 0부터 센다. 원고가 1부터 고정하면(=1,2) 0행·0열이 통째로 비어 도표 위·왼쪽에 빈 띠가 생겼다
-    // (agentic-ai 그림 1-2·6-1·8-1, 2026-10-29). 앞쪽의 빈 행·열은 뜻이 없으니 걷는다. 열이 행위 주체(@열)인 도표는 열을 두고 행만.
+    //. 앞쪽의 빈 행·열은 뜻이 없으니 걷는다. 열이 행위 주체(@열)인 도표는 열을 두고 행만.
     const r0 = Math.min(...[...pos.values()].map((p) => p.row)), c0 = laneIdx.size ? 0 : Math.min(...[...pos.values()].map((p) => p.col));
     for (const p of pos.values()) { p.row -= r0; p.col -= c0; }
   }

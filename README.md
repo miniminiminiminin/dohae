@@ -68,7 +68,7 @@ H --> C : 지체 없이 송치
 결론 ★ 반사회적 이중매매로 무효
 ```
 
-관계도·대비·표·시간·흐름·스케치의 6종을 그립니다. 민사·상사·형사·소송의 관계마다 그리는 법은 [판서 카탈로그](docs/PANSEO_CATALOG.md)에 견본 36개로 정리해 두었고, 견본은 모두 기계 검사를 통과합니다.
+관계도·대비·표·시간·흐름·스케치의 6종을 그립니다. 민사·상사·형사·소송의 관계마다 그리는 법은 [판서 카탈로그](skills/dohae/references/panseo-catalog.md)에 견본 36개로 정리해 두었고, 견본은 모두 기계 검사를 통과합니다.
 
 ## 지원 형태 43종
 
@@ -81,7 +81,28 @@ H --> C : 지체 없이 송치
 
 모든 형태의 견본은 [docs/images/forms](docs/images/forms)에 있고, 원문과 그림을 나란히 보려면 `docs/gallery.html`을 엽니다.
 
+## AI 에이전트에서 쓰기
+
+[skills/dohae](skills/dohae) 폴더가 에이전트 스킬입니다. `SKILL.md`와 참고 문서 넷(형태 고르기, 문법, 판서, 판서 견본)으로 되어 있습니다. 폴더를 그대로 복사하면 엔진은 `npx`로 바로 받아 실행하므로, 저장소를 따로 설치하지 않아도 됩니다.
+
+```bash
+# Claude Code: 모든 프로젝트에서
+cp -r skills/dohae ~/.claude/skills/dohae
+# 한 프로젝트에서만(Claude Code는 .claude/skills, 다른 에이전트는 각 도구의 스킬 폴더)
+cp -r skills/dohae <프로젝트>/.claude/skills/dohae
+```
+
+SKILL.md 형식을 읽지 않는 에이전트도 이 저장소를 열면 `AGENTS.md`(Codex 등), `CLAUDE.md`, `GEMINI.md`를 통해 같은 스킬로 안내됩니다. 에이전트에게 「이 문단을 도해로 그려 줘」라고 하면, 독자가 답할 질문을 먼저 정하고 형태를 고른 다음, 그리고 검사하는 순서로 진행합니다.
+
 ## 쓰는 법
+
+설치 없이 바로 실행:
+
+```bash
+npx -y github:miniminiminiminin/dohae render 그림.dohae -o 그림.svg
+```
+
+저장소를 받아서 실행:
 
 ```bash
 npm install
@@ -103,7 +124,7 @@ const svg = renderSVG(src, { maxWidth: 506 });
 const { defects } = check(src, { maxWidth: 506 });
 ```
 
-문법 전체는 [docs/GRAMMAR.md](docs/GRAMMAR.md)에 있고, 판서 문법은 [docs/PANSEO.md](docs/PANSEO.md)에 있습니다.
+문법 전체는 [grammar.md](skills/dohae/references/grammar.md)에 있고, 판서 문법은 [panseo.md](skills/dohae/references/panseo.md)에 있습니다.
 
 ## 요구 사항
 
